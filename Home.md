@@ -1,1 +1,54 @@
-Welcome to the FuzzyLogic wiki!
+# Welcome to the FuzzyLogic wiki!
+
+## Objective
+
+The MICS 2017 robot contest will consist of a 3-hole miniature golf course. Before playing a hole, the robot
+may “look” at (or even run upon) a scaled down (quarter-sized) map of the hole. The map will indicate the
+recommended robot route from tee to hole via a red line. The recommended route will have at most two
+turns. Immediately after looking at the map, a robot will play the corresponding hole by hitting a real golf
+ball (white in color). A robot’s score for the hole is the number of hits to move the golf ball from tee to the
+hole, plus any penalty strokes for illegal play (e.g., pushing the golf ball too far instead of hitting it). A
+robot’s total score over all three holes will determine its place. 
+
+[Midwest Instruction and Computing Symposium](http://www.micsymposium.org/)
+
+
+## Approach 
+
+Hardware:
+Our approach included the following parts:
+
+|     PART      |  DESCRIPTION  |
+| ------------- | ------------- |
+| [Project Box enclosure](https://www.amazon.com/Hammond-1591ESBK-ABS-Project-Black/dp/B0002BSRIO/ref=sr_1_2?ie=UTF8&qid=1493574303&sr=8-2&keywords=project+box+enclosure)  | The enclosure was used to house all the wiring and the H-bridge |
+| [Arduino UNO](https://www.amazon.com/Arduino-Uno-R3-Microcontroller-A000066/dp/B008GRTSV6/ref=sr_1_3?ie=UTF8&qid=1493574614&sr=8-3&keywords=arduino+uno)  | We used the Arduino UNO to control all motor controls and senors  |
+|          |        |
+
+
+The final design of our robot included a custom Arduino configuration with tracks for movement, dual range sensors for ball detection, color sensor for pathfinding, and an advanced hitting platform. From the center the robot's housing is the arm extension to provide extra room for our hitter. The hitter is connected to a horizontal disk allowing the arm to rotate around the ball in the direction we wish to hit. Another servo is connected to the hitter for the actual swing.
+
+Software:
+The brains of the robot contains multiple modes depending on what part of the competition it is placed. In Pathfinder mode the robot continues along the red line as long as the sensor reads red along it's color sensor. At the initial state the robot will rotate until finding the red line. Once found, it records the shortest rotation to reach the line and continues to move in scaled units based on calibrating the robot. These scaled units come from the approximate distance the robot will reach if given x milliseconds of power to move forward. Once centered and the robot sees a color that isn't red, it will start rotating to find the the next straight path. After finally reaching the end by not detecting any new lines (>= ~180 degree rotation) it stores every rotation and distance travelled along the red lines.
+
+//TODO: mention the diff distances for ball detection
+
+The second mode is the Play mode in which we will actually begin to start hitting the ball towards the recorded end. Our method included hitting the ball, traveling 25% of the next recorded line, rotating to find the ball, and creating a tether from the recorded path to where the ball has ended up. Once the robot reaches the ball it positions itself to hit the ball and does so by calculating the triangle formed by (1) the position on the recorded line the robot left, (2) the current position of the robot, and (3) the end of the current line we were traveling on. With the distance calculated, the robot hits the ball to reach the end of the current line. This can be done simply with the recording rotation when creating the tether to the recorded path and the remaining distance of the recorded line.
+
+This was looped until we stopped the robot for hitting the ball into the hole or if the robot's strikes surpassed a set failsafe limit. This failsafe was to provide a way of recovering in unforeseen or untested scenarios including the ball being against a wall, or corner, or a possible logic issue we missed. The failsafe would find the ball and would aggressively hit it in hopes of getting a better result than the previous tethered approach.
+
+
+
+Our design process included many other ideas including ball detection with OpenCV, alternative ways of hitting the ball, and ______
+
+
+
+***
+
+\\TODO: Upload diagrams/blueprints
+
+Improvements:
+- gryoscope (?) for better movement records
+- x,y grid of course with wall placements (OpenCV)
+- Detecting and solving cases in which the ball is hugging the wall or in a corner
+
+
