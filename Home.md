@@ -22,7 +22,15 @@ Our approach included the following parts:
 | ------------- | ------------- |
 | [Project Box enclosure](https://www.amazon.com/Hammond-1591ESBK-ABS-Project-Black/dp/B0002BSRIO/ref=sr_1_2?ie=UTF8&qid=1493574303&sr=8-2&keywords=project+box+enclosure)  | The enclosure was used to house all the wiring and the H-bridge |
 | [Arduino UNO](https://www.amazon.com/Arduino-Uno-R3-Microcontroller-A000066/dp/B008GRTSV6/ref=sr_1_3?ie=UTF8&qid=1493574614&sr=8-3&keywords=arduino+uno)  | We used the Arduino UNO to control all motor controls and senors  |
-|          |        |
+|     [Motor Shield and Stepper](https://www.adafruit.com/product/1438?gclid=CjwKEAjwlpbIBRCx4eT8l9W26igSJAAuQ_HGQ_IIFmhVgKnkiS3sJvCnX0U1qhkWEI-kq3yTjzVqkxoC3O_w_wcB)     |  This motor shield controlled the stepper orientations      |
+|  [Chassis](http://www.robotshop.com/en/mini-robotshop-rover-chassis-kit.html)        |    Tank Chassis was used control construct the robot     |
+| [Color Sensor](https://www.adafruit.com/product/1334)| Sensor to track the mapping via color input|
+| [Ultrasonic Sensor](https://www.amazon.com/gp/product/B00E0NXTJW/ref=oh_aui_detailpage_o09_s00?ie=UTF8&psc=1) | Sensors used to track the distance of a golf ball vs a wall |
+| [H-Bridge](https://www.amazon.com/gp/product/B014KMHSW6/ref=oh_aui_detailpage_o09_s00?ie=UTF8&psc=1) | Controlled the drive motors for the robot|
+| [Voltage Regulator ](https://www.amazon.com/gp/product/B00BYTEHQO/ref=oh_aui_detailpage_o09_s02?ie=UTF8&psc=1)| Maintain voltages across different aspects of the robot|
+|[Motor Batteries](https://www.amazon.com/gp/product/B00S9Y2OBC/ref=oh_aui_detailpage_o09_s00?ie=UTF8&psc=1)| Batteries used to control the motors|
+|[Arduino Power Source](https://www.amazon.com/mophie-powerstation-External-Universal-Smartphones/dp/B01JB2459Y/ref=sr_1_4?s=electronics&ie=UTF8&qid=1493588999&sr=1-4&keywords=mophie+powerstation) | External power source to power the Arduino |
+
 
 
 The final design of our robot included a custom Arduino configuration with tracks for movement, dual range sensors for ball detection, color sensor for pathfinding, and an advanced hitting platform. From the center the robot's housing is the arm extension to provide extra room for our hitter. The hitter is connected to a horizontal disk allowing the arm to rotate around the ball in the direction we wish to hit. Another servo is connected to the hitter for the actual swing.
