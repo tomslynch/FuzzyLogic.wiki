@@ -54,7 +54,7 @@ Our design process included many other ideas including ball detection with OpenC
 [Click Here For Photos](https://drive.google.com/drive/folders/0B0pM-QvXeDafYmh6a3VDd2hxR00?usp=sharing)
 
 Improvements:
-- gryoscope (?) for better movement records
+- gryoscope for better movement records
 - x,y grid of course with wall placements (OpenCV)
 - Detecting and solving cases in which the ball is hugging the wall or in a corner
 - Touchscreen implementation to change between modes (i.e reading map vs playing course) 
