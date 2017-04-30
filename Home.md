@@ -33,7 +33,7 @@ Our approach included the following parts:
 
 
 
-The final design of our robot included a custom Arduino configuration with tracks for movement, dual range sensors for ball detection, color sensor for pathfinding, and an advanced hitting platform. From the center the robot's housing is the arm extension to provide extra room for our hitter. The hitter is connected to a horizontal disk allowing the arm to rotate around the ball in the direction we wish to hit. Another servo is connected to the hitter for the actual swing.
+The final design of our robot included a custom Arduino configuration with tracks for movement, dual range sensors for ball detection, color sensor for pathfinding, and an advanced hitting platform. From the center the robot's housing is the arm extension to provide extra room for our hitter. The hitter is connected to a horizontal disk allowing the arm to rotate around the ball (+/- 90 degrees) in the direction we wish to hit. Another servo is connected to the hitter for the actual swing.
 
 
 Software:
