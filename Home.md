@@ -38,7 +38,6 @@ The final design of our robot included a custom Arduino configuration with track
 Software:
 The brains of the robot contains multiple modes depending on what part of the competition it is placed. In Pathfinder mode the robot continues along the red line as long as the sensor reads red along it's color sensor. At the initial state the robot will rotate until finding the red line. Once found, it records the shortest rotation to reach the line and continues to move in scaled units based on calibrating the robot. These scaled units come from the approximate distance the robot will reach if given x milliseconds of power to move forward. Once centered and the robot sees a color that isn't red, it will start rotating to find the the next straight path. After finally reaching the end by not detecting any new lines (>= ~180 degree rotation) it stores every rotation and distance travelled along the red lines.
 
-//TODO: mention the diff distances for ball detection
 
 The second mode is the Play mode in which we will actually begin to start hitting the ball towards the recorded end. Our method included hitting the ball, traveling 25% of the next recorded line, rotating to find the ball, and creating a tether from the recorded path to where the ball has ended up. Once the robot reaches the ball it positions itself to hit the ball and does so by calculating the triangle formed by (1) the position on the recorded line the robot left, (2) the current position of the robot, and (3) the end of the current line we were traveling on. With the distance calculated, the robot hits the ball to reach the end of the current line. This can be done simply with the recording rotation when creating the tether to the recorded path and the remaining distance of the recorded line.
 
@@ -52,11 +51,12 @@ Our design process included many other ideas including ball detection with OpenC
 
 ***
 
-
+[Click Here For Photos](https://drive.google.com/drive/folders/0B0pM-QvXeDafYmh6a3VDd2hxR00?usp=sharing)
 
 Improvements:
 - gryoscope (?) for better movement records
 - x,y grid of course with wall placements (OpenCV)
 - Detecting and solving cases in which the ball is hugging the wall or in a corner
+- Touchscreen implementation to change between modes (i.e reading map vs playing course) 
 
 
