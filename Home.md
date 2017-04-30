@@ -36,6 +36,7 @@ Our approach included the following parts:
 The final design of our robot included a custom Arduino configuration with tracks for movement, dual range sensors for ball detection, color sensor for pathfinding, and an advanced hitting platform. From the center the robot's housing is the arm extension to provide extra room for our hitter. The hitter is connected to a horizontal disk allowing the arm to rotate around the ball in the direction we wish to hit. Another servo is connected to the hitter for the actual swing.
 
 Software:
+
 The brains of the robot contains multiple modes depending on what part of the competition it is placed. In Pathfinder mode the robot continues along the red line as long as the sensor reads red along it's color sensor. At the initial state the robot will rotate until finding the red line. Once found, it records the shortest rotation to reach the line and continues to move in scaled units based on calibrating the robot. These scaled units come from the approximate distance the robot will reach if given x milliseconds of power to move forward. Once centered and the robot sees a color that isn't red, it will start rotating to find the the next straight path. After finally reaching the end by not detecting any new lines (>= ~180 degree rotation) it stores every rotation and distance travelled along the red lines.
 
 
