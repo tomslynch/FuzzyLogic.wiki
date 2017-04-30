@@ -46,13 +46,13 @@ This was looped until we stopped the robot for hitting the ball into the hole or
 
 
 
-Our design process included many other ideas including ball detection with OpenCV, alternative ways of hitting the ball, and ______
+Our design process included many other ideas including ball detection with OpenCV, alternative ways of hitting the ball, and neural net mapping using simulation
 
 
 
 ***
 
-\\TODO: Upload diagrams/blueprints
+
 
 Improvements:
 - gryoscope (?) for better movement records
